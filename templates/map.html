@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CCCC Campus Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
+    <style>
+        /* ── Minimal standalone styles ─────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #f5f6fa; --surface: #ffffff; --text: #1a1a2e; --text-muted: #6b7280;
+            --primary: #2563eb; --primary-hover: #1d4ed8; --border: #e5e7eb;
+            --radius: 12px; --shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .app-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: .75rem 1.5rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+        .app-header h1 { font-size: 1.1rem; font-weight: 700; }
+        .app-header .back-link { font-size: .85rem; color: var(--text-muted); }
+        .app-header .back-link:hover { color: var(--primary); }
+
+        .page-container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+        .section-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .section-header-icon { font-size: 2rem; flex-shrink: 0; }
+        .section-header h1 { font-size: 1.5rem; margin: 0; }
+        .section-header p { color: var(--text-muted); margin: .25rem 0 0; font-size: .9rem; }
+
+        .btn { display: inline-block; padding: .5rem 1rem; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); text-decoration: none; }
+        .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+        /* ── Dark mode ─────────────────────────────────── */
+        .dark-mode { --bg: #181a20; --surface: #23262f; --text: #e0e0e0; --text-muted: #9ca3af; --border: #333740; --shadow: 0 2px 8px rgba(0,0,0,.3); }
+        .dark-mode .app-header { background: var(--surface); border-color: var(--border); }
+        .dark-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: .25rem; margin-left: auto; }
+
+        /* ── Person modal ──────────────────────────────── */
+        .person-modal-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.5); justify-content: center; align-items: center; }
+        .person-modal-overlay.active { display: flex; }
+        .person-modal { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; max-width: 400px; width: 90%; box-shadow: 0 8px 32px rgba(0,0,0,.2); position: relative; }
+        .person-modal-close { position: absolute; top: .75rem; right: .75rem; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); }
+        .person-modal h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
+        .person-modal p { font-size: .85rem; color: var(--text-muted); margin: .25rem 0; }
+        .person-modal a { font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <span style="font-size:1.3rem">🗺️</span>
+        <h1>CCCC Campus Map</h1>
+        <a href="{{ work_notes_url }}" class="back-link">← Work Notes</a>
+        <button class="dark-toggle" onclick="document.body.classList.toggle('dark-mode')" title="Toggle dark mode">🌓</button>
+    </header>
+
+    <div class="page-container">
+        <div class="section-header">
+            <div class="section-header-icon">🗺️</div>
+            <div>
+                <h1>Campus Map</h1>
+                <p>Interactive campus map for all CCCC locations across Lee, Harnett, and Chatham counties.</p>
+            </div>
+        </div>
+
+        <div class="campus-map-tabs">
+            <button class="campus-map-tab active" data-target="map-2d">🗺️ 2D Map</button>
+            <button class="campus-map-tab" data-target="map-3d">🌍 3D Earth</button>
+            <button class="campus-map-tab" data-target="map-floor">🏗️ Floor Plans</button>
+        </div>
+
+        <div class="campus-map-wrap" id="map-2d">
+            <div id="leaflet-map" class="leaflet-map-container" style="height:550px;width:100%"></div>
+            <div class="leaflet-map-controls">
+                <div class="leaflet-campus-chips">
+                    <span class="leaflet-chip active" data-campus="all">All Campuses</span>
+                    <span class="leaflet-chip" data-campus="LMC">Lee Main</span>
+                    <span class="leaflet-chip" data-campus="HMC">Harnett</span>
+                    <span class="leaflet-chip" data-campus="PMC">Pittsboro</span>
+                    <span class="leaflet-chip" data-campus="CHSC">Siler City</span>
+                </div>
+                <div id="floor-toggle" class="floor-toggle" style="display:none">
+                    <span class="floor-label">Floor:</span>
+                    <button class="floor-btn active" data-floor="1" onclick="_setFloor(1)">1</button>
+                    <button class="floor-btn" data-floor="2" onclick="_setFloor(2)">2</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="campus-map-wrap" id="map-3d" style="display:none">
+            <div class="campus-map-launch">
+                <div class="campus-map-launch-icon">🌍</div>
+                <h2>3D Campus View</h2>
+                <p>Explore all CCCC campuses in an interactive 3D satellite view with Google Earth.</p>
+                <a href="https://earth.google.com/earth/d/1Bl5ynYLc8epHQoYooQOJQfkIBwclEQ1m?usp=sharing"
+                   target="_blank" rel="noopener" class="campus-map-launch-btn btn btn-primary">
+                    Open in Google Earth ↗
+                </a>
+                <p class="campus-map-launch-note" style="font-size:.8rem;color:var(--text-muted);margin-top:.5rem">Opens in a new tab — requires a modern browser.</p>
+            </div>
+        </div>
+
+        {# ── Floor Plans Tab ──────────────────────────── #}
+        <div class="campus-map-wrap floor-plan-wrap" id="map-floor" style="display:none">
+            <div class="fp-layout">
+                <div class="fp-sidebar">
+                    <div class="fp-campus-selector">
+                        <label class="fp-label">Select Campus</label>
+                        <select id="fp-campus-select" class="fp-select">
+                            <option value="">Choose a campus…</option>
+                        </select>
+                    </div>
+                    <div id="fp-building-list" class="fp-building-list"></div>
+                    <div id="fp-edit-status" class="fp-edit-status" style="display:none"></div>
+                </div>
+                <div class="fp-viewer">
+                    <div class="fp-canvas-wrap" id="fp-canvas-wrap">
+                        <div id="fp-svg-container" class="fp-svg-container"></div>
+                        <div id="fp-pin-layer" class="fp-pin-layer"></div>
+                        <div class="fp-placeholder" id="fp-placeholder">
+                            <div class="fp-placeholder-icon">🏗️</div>
+                            <p>Select a campus to view its floor plan</p>
+                        </div>
+                    </div>
+                    <div class="fp-controls">
+                        <button class="fp-ctrl-btn" id="fp-back-overview" title="Back to campus overview" style="display:none">🗺️</button>
+                        <button class="fp-ctrl-btn" id="fp-zoom-in" title="Zoom in">+</button>
+                        <button class="fp-ctrl-btn" id="fp-zoom-out" title="Zoom out">−</button>
+                        <button class="fp-ctrl-btn" id="fp-zoom-fit" title="Fit to view">⊡</button>
+                        <a id="fp-pdf-link" href="#" target="_blank" rel="noopener" class="fp-ctrl-btn" title="Open original PDF" style="display:none">↗</a>
+                    </div>
+                    <div id="fp-page-label" class="fp-page-label" style="display:none"></div>
+                </div>
+            </div>
+        </div>
+
+        {# ── Campus Quick Links ───────────────────────── #}
+        <div class="map-campus-links">
+            <h2>🏫 Campus Locations</h2>
+            <div class="map-campus-grid">
+                {% for code, url in campus_map_urls.items() %}
+                <a href="{{ url }}" target="_blank" rel="noopener" class="map-campus-card map-campus-{{ code | lower }}">
+                    <span class="map-campus-code">{{ code }}</span>
+                    <span class="map-campus-name">
+                        {% if code == 'LMC' %}Lee Main Campus
+                        {% elif code == 'HMC' %}Harnett Main Campus
+                        {% elif code == 'PMC' %}Pittsboro Main Campus
+                        {% elif code == 'CMC' %}Chatham Main Campus
+                        {% endif %}
+                    </span>
+                    <span class="map-campus-ext">cccc.edu ↗</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# ── Building People Lookup ───────────────────── #}
+        <div class="map-people-lookup">
+            <h2>🔍 Who's in this Building?</h2>
+            <p>Search by building name, office, campus, or department to find faculty and staff.</p>
+            <div class="map-people-search-row">
+                <input type="text" id="map-people-q" class="map-people-input" placeholder="e.g. Maintenance, Student Services, Harnett…" autocomplete="off">
+                <button id="map-people-btn" class="btn btn-primary">Search</button>
+            </div>
+            <div class="map-people-suggestions">
+                <span class="map-people-chip" data-q="Student Services">Student Services</span>
+                <span class="map-people-chip" data-q="Maintenance">Maintenance</span>
+                <span class="map-people-chip" data-q="Harnett">Harnett</span>
+                <span class="map-people-chip" data-q="Miriello">Miriello</span>
+                <span class="map-people-chip" data-q="Health Sciences">Health Sciences</span>
+                <span class="map-people-chip" data-q="Chatham">Chatham</span>
+            </div>
+            <div id="map-people-results"></div>
+        </div>
+    </div>
+
+    {# ── Person modal (standalone version) ──────────── #}
+    <div class="person-modal-overlay" id="person-modal-overlay">
+        <div class="person-modal">
+            <button class="person-modal-close" onclick="document.getElementById('person-modal-overlay').classList.remove('active')">&times;</button>
+            <div id="person-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+    /* ── Person modal helper ─────────────────────────── */
+    window.showPersonModal = function(person) {
+        var m = document.getElementById('person-modal-body');
+        var initials = (person.name || '?').split(/\s+/).map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
+        var html = '<h3>' + esc(person.name) + '</h3>';
+        if (person.title) html += '<p>' + esc(person.title) + '</p>';
+        if (person.office) html += '<p>📍 ' + esc(person.office) + '</p>';
+        if (person.email) html += '<p><a href="mailto:' + esc(person.email) + '">' + esc(person.email) + '</a></p>';
+        if (person.phone) html += '<p>📞 ' + esc(person.phone) + '</p>';
+        m.innerHTML = html;
+        document.getElementById('person-modal-overlay').classList.add('active');
+    };
+
+    /* Close modal on overlay click */
+    document.getElementById('person-modal-overlay').addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('active');
+    });
+
+    /* ── Helpers ──────────────────────────────────────── */
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    /* ══════════════════════════════════════════════════════
+       Leaflet Interactive Map (2D tab)
+       ══════════════════════════════════════════════════════ */
+    var geoData = null;
+    var map = null;
+    var buildingMarkers = [];
+    var floorOverlays = [];
+    var officePinLayers = [];
+    var activeCampus = 'all';
+    var floorPlansVisible = true;
+
+    var campusColors = {
+        LMC: '#e63946', HMC: '#457b9d', PMC: '#2a9d8f', CHSC: '#e9c46a'
+    };
+
+    function initLeafletMap() {
+        var el = document.getElementById('leaflet-map');
+        if (!el || map) return;
+
+        map = L.map(el, {
+            center: [35.5, -79.1],
+            zoom: 10,
+            maxZoom: 26,
+            zoomControl: true,
+            scrollWheelZoom: true,
+        });
+        window._leafletMap = map;
+
+        var streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            maxNativeZoom: 19, maxZoom: 26,
+        });
+        var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: '&copy; Esri, Maxar, Earthstar Geographics',
+            maxNativeZoom: 19, maxZoom: 26,
+        });
+        streets.addTo(map);
+        L.control.layers({ 'Street': streets, 'Satellite': satellite }, null, { position: 'topright' }).addTo(map);
+
+        fetch('/api/campus-geo')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                geoData = data;
+                _addBuildingMarkers();
+                _fitAllCampuses();
+                _wireChips();
+                _loadAllFloorOverlays();
+                _wireZoomVisibility();
+            });
+    }
+
+    /* ── Tab switcher ─────────────────────────────────── */
+    document.querySelectorAll('.campus-map-tab').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.campus-map-tab').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var target = btn.getAttribute('data-target');
+            document.querySelectorAll('.campus-map-wrap').forEach(function(w) {
+                w.style.display = w.id === target ? '' : 'none';
+            });
+            if (target === 'map-2d' && window._leafletMap) {
+                window._leafletMap.invalidateSize();
+            }
+        });
+    });
+
+    /* ── Building markers ─────────────────────────────── */
+    var buildingIcon = function(color, hasFloor) {
+        return L.divIcon({
+            className: 'leaflet-building-icon',
+            html: '<div class="lbi-dot" style="background:' + color + '">'
+                + (hasFloor ? '<span class="lbi-floor-badge">🏗️</span>' : '')
+                + '</div>',
+            iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -12],
+        });
+    };
+
+    function _addBuildingMarkers() {
+        Object.keys(geoData).forEach(function(code) {
+            var campus = geoData[code];
+            var color = campusColors[code] || '#666';
+            (campus.buildings || []).forEach(function(b) {
+                var hasFloor = b.floor_page != null;
+                var marker = L.marker([b.lat, b.lng], {
+                    icon: buildingIcon(color, hasFloor), title: b.label,
+                });
+                marker._campusCode = code;
+                marker._buildingData = b;
+
+                var popupHtml = '<div class="lbi-popup">'
+                    + '<strong>' + esc(b.label) + '</strong>'
+                    + (b.code ? ' <span class="lbi-code">(Bldg ' + esc(b.code) + ')</span>' : '')
+                    + '<br><span class="lbi-campus">' + esc(campus.name) + '</span>'
+                    + '<div class="lbi-actions">'
+                    + '<a href="/?building=' + encodeURIComponent(b.search || b.label) + '" class="lbi-link">🔍 Find people</a>';
+                if (hasFloor) {
+                    popupHtml += ' <a href="/?campus=' + code + '" class="lbi-link">🏗️ Floor plan</a>';
+                }
+                popupHtml += '</div></div>';
+                marker.bindPopup(popupHtml, { maxWidth: 260 });
+
+                marker.on('click', function() {
+                    if (floorPlansVisible && hasFloor) {
+                        _showFloorOverlay(code, b.floor_page, b.label);
+                    }
+                });
+
+                marker.addTo(map);
+                buildingMarkers.push(marker);
+            });
+        });
+    }
+
+    function _wireChips() {
+        document.querySelectorAll('.leaflet-chip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.leaflet-chip').forEach(function(c) { c.classList.remove('active'); });
+                chip.classList.add('active');
+                activeCampus = chip.dataset.campus;
+                if (activeCampus === 'all') { _fitAllCampuses(); _showAllMarkers(); }
+                else { _fitCampus(activeCampus); _filterMarkers(activeCampus); }
+            });
+        });
+    }
+
+    function _fitAllCampuses() {
+        var lats = [], lngs = [];
+        Object.keys(geoData).forEach(function(code) {
+            lats.push(geoData[code].center[0]); lngs.push(geoData[code].center[1]);
+        });
+        if (lats.length) {
+            map.fitBounds([
+                [Math.min.apply(null, lats) - 0.02, Math.min.apply(null, lngs) - 0.02],
+                [Math.max.apply(null, lats) + 0.02, Math.max.apply(null, lngs) + 0.02]
+            ]);
+        }
+    }
+
+    function _fitCampus(code) {
+        var campus = geoData[code]; if (!campus) return;
+        var b = campus.bounds;
+        map.fitBounds([[b.south, b.west], [b.north, b.east]]);
+    }
+
+    function _showAllMarkers() { buildingMarkers.forEach(function(m) { m.addTo(map); }); }
+
+    function _filterMarkers(code) {
+        buildingMarkers.forEach(function(m) {
+            if (m._campusCode === code) m.addTo(map); else map.removeLayer(m);
+        });
+    }
+
+    /* ── Floor plan overlays ─────────────────────────── */
+    var FLOOR_PLAN_MIN_ZOOM = 17;
+    var currentFloor = 1;
+
+    function _loadAllFloorOverlays() {
+        Object.keys(geoData).forEach(function(code) {
+            var campus = geoData[code];
+            if (!campus || !campus.floor_plans) return;
+            campus.floor_plans.forEach(function(fp) { _addSvgOverlay(code, fp); });
+        });
+    }
+
+    function _wireZoomVisibility() {
+        function updateVisibility() {
+            var zoom = map.getZoom();
+            var visible = zoom >= FLOOR_PLAN_MIN_ZOOM;
+            floorOverlays.forEach(function(o) {
+                var floorMatch = !o.floor || o.floor === currentFloor;
+                if (visible && floorMatch) { if (!map.hasLayer(o.layer)) o.layer.addTo(map); }
+                else { if (map.hasLayer(o.layer)) map.removeLayer(o.layer); }
+            });
+            officePinLayers.forEach(function(o) {
+                var floorMatch = !o.floor || o.floor === currentFloor;
+                if (visible && floorMatch) { if (!map.hasLayer(o.layer)) o.layer.addTo(map); }
+                else { if (map.hasLayer(o.layer)) map.removeLayer(o.layer); }
+            });
+            var ctrl = document.getElementById('floor-toggle');
+            if (ctrl) ctrl.style.display = visible ? '' : 'none';
+        }
+        map.on('zoomend', updateVisibility);
+        updateVisibility();
+    }
+
+    function _setFloor(floor) {
+        currentFloor = floor;
+        document.querySelectorAll('.floor-btn').forEach(function(btn) {
+            btn.classList.toggle('active', parseInt(btn.dataset.floor) === floor);
+        });
+        var zoom = map.getZoom();
+        var visible = zoom >= FLOOR_PLAN_MIN_ZOOM;
+        floorOverlays.forEach(function(o) {
+            var floorMatch = !o.floor || o.floor === currentFloor;
+            if (visible && floorMatch) { if (!map.hasLayer(o.layer)) o.layer.addTo(map); }
+            else { if (map.hasLayer(o.layer)) map.removeLayer(o.layer); }
+        });
+        officePinLayers.forEach(function(o) {
+            var floorMatch = !o.floor || o.floor === currentFloor;
+            if (visible && floorMatch) { if (!map.hasLayer(o.layer)) o.layer.addTo(map); }
+            else { if (map.hasLayer(o.layer)) map.removeLayer(o.layer); }
+        });
+    }
+    window._setFloor = _setFloor;
+
+    function _addSvgOverlay(campusCode, fp) {
+        var key = campusCode + '_' + (fp.building_id || ('p' + fp.page));
+        for (var i = 0; i < floorOverlays.length; i++) {
+            if (floorOverlays[i].key === key) return;
+        }
+        var ob = fp.overlay_bounds;
+        var bounds = L.latLngBounds([ob.south, ob.west], [ob.north, ob.east]);
+        var svgUrl = '/static/data/floor-plans/' + fp.svg;
+
+        fetch(svgUrl).then(function(r) {
+            if (!r.ok) throw new Error('SVG ' + fp.svg + ' status ' + r.status);
+            return r.text();
+        }).then(function(svgText) {
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(svgText, 'image/svg+xml');
+            var svgEl = doc.documentElement;
+            svgEl.removeAttribute('width'); svgEl.removeAttribute('height');
+            svgEl.setAttribute('preserveAspectRatio', 'none');
+
+            var crop = fp.svg_crop;
+            if (crop) {
+                var vb = (svgEl.getAttribute('viewBox') || '0 0 432 576').split(/\s+/).map(Number);
+                var fullH = vb[3];
+                var yStart = fullH * (crop.y_start / 100);
+                var yEnd = fullH * (crop.y_end / 100);
+                svgEl.setAttribute('viewBox', vb[0] + ' ' + yStart + ' ' + vb[2] + ' ' + (yEnd - yStart));
+            }
+
+            var uses = svgEl.querySelectorAll('use[data-text]');
+            for (var u = 0; u < uses.length; u++) uses[u].remove();
+            var defs = svgEl.querySelector('defs');
+            if (defs) { var fp2 = defs.querySelectorAll('path[id^="font_"]'); for (var f = 0; f < fp2.length; f++) fp2[f].remove(); }
+
+            var styleEl = doc.createElementNS('http://www.w3.org/2000/svg', 'style');
+            styleEl.textContent = 'path[stroke] { stroke-width: 3 !important; stroke: #1a1a2e !important; }'
+                + 'path[fill="#ffffff"], path[fill="white"] { fill: rgba(255,255,255,0.6) !important; }'
+                + 'path:not([stroke]) { fill-opacity: 0.5 !important; }';
+            svgEl.insertBefore(styleEl, svgEl.firstChild);
+            svgEl.style.opacity = '0.75';
+
+            var overlay = L.svgOverlay(svgEl, bounds, { interactive: true, zIndex: 400 });
+
+            var rotation = fp.rotation || 0;
+            if (rotation) {
+                var origReset = overlay._reset;
+                overlay._reset = function() {
+                    origReset.call(this);
+                    var el = this._image || this.getElement();
+                    if (el) {
+                        el.style.transformOrigin = '50% 50%';
+                        var base = el.style.transform.replace(/\s*rotate\([^)]*\)/g, '');
+                        el.style.transform = base + ' rotate(' + rotation + 'deg)';
+                    }
+                };
+            }
+
+            var fpFloor = fp.floor || 1;
+            if (map.getZoom() >= FLOOR_PLAN_MIN_ZOOM && fpFloor === currentFloor) overlay.addTo(map);
+            floorOverlays.push({ key: key, layer: overlay, campus: campusCode, page: fp.page, building_id: fp.building_id, floor: fpFloor });
+            _loadOfficePinsForOverlay(campusCode, fp, bounds);
+        }).catch(function(err) { console.warn('Floor plan overlay failed:', campusCode, fp.page, err); });
+    }
+
+    function _loadOfficePinsForOverlay(campusCode, fp, overlayBounds) {
+        fetch('/api/map/floor-people?campus=' + encodeURIComponent(campusCode) + '&page=' + fp.page)
+            .then(function(r) { return r.json(); })
+            .then(function(people) {
+                if (!people.length) return;
+                var layerGroup = L.layerGroup();
+                var byRoom = {};
+                people.forEach(function(p) {
+                    if (!byRoom[p.room]) byRoom[p.room] = { x: p.x, y: p.y, people: [] };
+                    byRoom[p.room].people.push(p);
+                });
+                var ob = fp.overlay_bounds;
+                var latRange = ob.north - ob.south;
+                var lngRange = ob.east - ob.west;
+                var crop = fp.svg_crop;
+                var rotation = fp.rotation || 0;
+                var centerLat = (ob.north + ob.south) / 2;
+                var centerLng = (ob.east + ob.west) / 2;
+
+                Object.keys(byRoom).forEach(function(room) {
+                    var data = byRoom[room];
+                    var count = data.people.length;
+                    var pinY = data.y, pinX = data.x;
+                    if (crop) {
+                        if (pinY < crop.y_start || pinY > crop.y_end) return;
+                        pinY = (pinY - crop.y_start) / (crop.y_end - crop.y_start) * 100;
+                    }
+                    var lat = ob.north - (pinY / 100) * latRange;
+                    var lng = ob.west + (pinX / 100) * lngRange;
+                    if (rotation) {
+                        var rad = rotation * Math.PI / 180;
+                        var dLat = lat - centerLat, dLng = lng - centerLng;
+                        lat = centerLat + dLat * Math.cos(rad) - dLng * Math.sin(rad);
+                        lng = centerLng + dLat * Math.sin(rad) + dLng * Math.cos(rad);
+                    }
+                    var icon = L.divIcon({
+                        className: 'leaflet-office-icon',
+                        html: '<div class="loi-dot">' + (count > 1 ? count : '👤') + '</div><div class="loi-label">' + esc(room) + '</div>',
+                        iconSize: [24, 24], iconAnchor: [12, 12],
+                    });
+                    var marker = L.marker([lat, lng], { icon: icon, zIndexOffset: 500 });
+                    if (count === 1) {
+                        var person = data.people[0];
+                        marker.on('click', function() { window.showPersonModal(person); });
+                        marker.bindTooltip(esc(person.name) + '<br>Room ' + esc(room), { direction: 'top' });
+                    } else {
+                        marker.bindTooltip('Room ' + esc(room) + ': ' + count + ' people', { direction: 'top' });
+                        marker.on('click', function() { _showMapOfficePicker(data.people, room, marker); });
+                    }
+                    marker.addTo(layerGroup);
+                });
+                if (map.getZoom() >= FLOOR_PLAN_MIN_ZOOM && (fp.floor || 1) === currentFloor) layerGroup.addTo(map);
+                officePinLayers.push({ campus: campusCode, page: fp.page, layer: layerGroup, floor: fp.floor || 1 });
+            });
+    }
+
+    function _showMapOfficePicker(people, room, marker) {
+        var html = '<div class="lbi-popup"><strong>Room ' + esc(room) + '</strong> <span class="lbi-code">(' + people.length + ' people)</span>';
+        people.forEach(function(p) {
+            html += '<div class="loi-picker-row" data-person=\'' + JSON.stringify(p).replace(/'/g, '&#39;') + '\'>'
+                + '<strong>' + esc(p.name) + '</strong>'
+                + (p.title ? '<br><small>' + esc(p.title) + '</small>' : '') + '</div>';
+        });
+        html += '</div>';
+        var popup = L.popup({ maxWidth: 280 }).setLatLng(marker.getLatLng()).setContent(html).openOn(map);
+        setTimeout(function() {
+            document.querySelectorAll('.loi-picker-row[data-person]').forEach(function(row) {
+                row.addEventListener('click', function() {
+                    map.closePopup(popup);
+                    window.showPersonModal(JSON.parse(row.dataset.person));
+                });
+            });
+        }, 50);
+    }
+
+    function _showFloorOverlay(campusCode, page, label) {
+        for (var i = 0; i < floorOverlays.length; i++) {
+            if (floorOverlays[i].campus === campusCode && floorOverlays[i].page === page) {
+                map.fitBounds(floorOverlays[i].layer.getBounds(), { maxZoom: 22, padding: [20, 20] });
+                return;
+            }
+        }
+    }
+
+    if (document.getElementById('leaflet-map')) initLeafletMap();
+
+    /* ══════════════════════════════════════════════════════
+       Floor Plan Viewer (SVG-based, tab 3)
+       ══════════════════════════════════════════════════════ */
+    var pinData = null;
+    var currentCampus = null;
+    var currentPage = 0;
+    var currentZoom = 1;
+    var editMode = new URLSearchParams(window.location.search).has('edit');
+
+    var svgContainer = document.getElementById('fp-svg-container');
+    var pinLayer     = document.getElementById('fp-pin-layer');
+    var placeholder  = document.getElementById('fp-placeholder');
+    var campusSelect = document.getElementById('fp-campus-select');
+    var buildingList = document.getElementById('fp-building-list');
+    var editStatus   = document.getElementById('fp-edit-status');
+    var pdfLink      = document.getElementById('fp-pdf-link');
+    var backBtn      = document.getElementById('fp-back-overview');
+    var pageLabel    = document.getElementById('fp-page-label');
+
+    function svgUrl(campusCode, pageIdx) {
+        return '/static/data/floor-plans/' + campusCode.toLowerCase() + '_p' + pageIdx + '.svg';
+    }
+
+    fetch('/api/campus-pins').then(function(r) { return r.json(); }).then(function(data) {
+        pinData = data;
+        var campuses = data.campuses || {};
+        Object.keys(campuses).forEach(function(code) {
+            var opt = document.createElement('option');
+            opt.value = code; opt.textContent = campuses[code].name + ' (' + code + ')';
+            campusSelect.appendChild(opt);
+        });
+        var paramCampus = new URLSearchParams(window.location.search).get('campus');
+        if (paramCampus && campuses[paramCampus.toUpperCase()]) {
+            campusSelect.value = paramCampus.toUpperCase();
+            loadCampus(paramCampus.toUpperCase());
+        }
+    });
+
+    campusSelect.addEventListener('change', function() { if (this.value) loadCampus(this.value); });
+
+    function loadCampus(code) {
+        currentCampus = code;
+        var campus = pinData.campuses[code]; if (!campus) return;
+        placeholder.style.display = 'none';
+        svgContainer.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Loading campus map…</p>';
+        pdfLink.href = campus.pdf_url; pdfLink.style.display = '';
+
+        buildingList.innerHTML = '';
+        (campus.pins || []).forEach(function(pin) {
+            var item = document.createElement('div');
+            item.className = 'fp-building-item'; item.dataset.pinId = pin.id;
+            var hasFloor = pin.floor_page != null;
+            item.innerHTML = '<span class="fp-building-name">' + esc(pin.label) + '</span>'
+                + '<span class="fp-building-meta">'
+                + (pin.code ? '<span class="fp-building-code">' + esc(pin.code) + '</span>' : '')
+                + (hasFloor ? '<span class="fp-floor-badge" title="Floor plan available">🏗️</span>' : '') + '</span>';
+            item.addEventListener('click', function() {
+                highlightPin(pin.id);
+                if (hasFloor) goToPage(pin.floor_page, pin.label, pin.id);
+                var mapInput = document.getElementById('map-people-q');
+                if (mapInput) { mapInput.value = pin.search || pin.label; document.getElementById('map-people-btn').click(); }
+            });
+            buildingList.appendChild(item);
+        });
+        goToPage(0, null);
+    }
+
+    var currentBuildingId = null;
+    function goToPage(pageIdx, label, buildingId) {
+        currentPage = pageIdx; currentBuildingId = buildingId || null; currentZoom = 1;
+        var isOverview = (pageIdx === 0);
+        backBtn.style.display = isOverview ? 'none' : '';
+        pageLabel.style.display = isOverview ? 'none' : '';
+        if (!isOverview && label) pageLabel.textContent = '🏗️ ' + label + ' Floor Plan';
+        loadSVG(pageIdx);
+    }
+
+    backBtn.addEventListener('click', function() { goToPage(0, null); });
+
+    function _findBuildingCrop(campusCode, buildingId) {
+        if (!geoData || !geoData[campusCode]) return null;
+        var buildings = geoData[campusCode].buildings || [];
+        for (var i = 0; i < buildings.length; i++) {
+            if (buildings[i].id === buildingId && buildings[i].svg_crop) return buildings[i].svg_crop;
+        }
+        return null;
+    }
+
+    function loadSVG(pageIdx) {
+        var url = svgUrl(currentCampus, pageIdx);
+        svgContainer.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</p>';
+        fetch(url).then(function(r) {
+            if (!r.ok) throw new Error('SVG not found'); return r.text();
+        }).then(function(svgText) {
+            svgContainer.innerHTML = svgText;
+            var svg = svgContainer.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width'); svg.removeAttribute('height');
+                svg.style.width = '100%'; svg.style.height = 'auto'; svg.style.display = 'block';
+                if (currentBuildingId) {
+                    var crop = _findBuildingCrop(currentCampus, currentBuildingId);
+                    if (crop) {
+                        var vb = (svg.getAttribute('viewBox') || '0 0 432 576').split(/\s+/).map(Number);
+                        var fullH = vb[3];
+                        var yStart = fullH * (crop.y_start / 100);
+                        var yEnd = fullH * (crop.y_end / 100);
+                        svg.setAttribute('viewBox', vb[0] + ' ' + yStart + ' ' + vb[2] + ' ' + (yEnd - yStart));
+                    }
+                }
+                var ns = 'http://www.w3.org/2000/svg';
+                var styleTag = document.createElementNS(ns, 'style');
+                styleTag.textContent = 'path[stroke] { stroke-width: 1.8 !important; stroke: #1a1a2e !important; }'
+                    + 'path[fill="#ffffff"], path[fill="white"] { fill: #ffffff !important; }'
+                    + 'use[data-text] { fill: #1a1a2e !important; }';
+                svg.insertBefore(styleTag, svg.firstChild);
+            }
+            renderPins();
+        }).catch(function() {
+            var campus = pinData.campuses[currentCampus];
+            svgContainer.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Floor plan not available. <a href="' + esc(campus.pdf_url) + '" target="_blank">Open PDF ↗</a></p>';
+            pinLayer.innerHTML = '';
+        });
+    }
+
+    function renderPins() {
+        if (!pinData || !currentCampus) return;
+        var campus = pinData.campuses[currentCampus]; if (!campus) return;
+        pinLayer.innerHTML = '';
+        var svg = svgContainer.querySelector('svg');
+        if (svg) { var rect = svg.getBoundingClientRect(); pinLayer.style.width = rect.width + 'px'; pinLayer.style.height = rect.height + 'px'; }
+        if (currentPage === 0) { _renderBuildingPins(campus); return; }
+        _renderOfficePins();
+    }
+
+    function _renderBuildingPins(campus) {
+        (campus.pins || []).forEach(function(pin) {
+            var el = document.createElement('div');
+            el.className = 'fp-pin'; el.dataset.pinId = pin.id;
+            el.style.left = pin.x + '%'; el.style.top = pin.y + '%';
+            var hasFloor = pin.floor_page != null;
+            el.title = pin.label + (pin.code ? ' (' + pin.code + ')' : '') + (hasFloor ? ' — click for floor plan' : '');
+            el.innerHTML = '<span class="fp-pin-dot"></span><span class="fp-pin-label">' + esc(pin.label) + '</span>';
+            el.addEventListener('click', function(e) {
+                e.stopPropagation(); highlightPin(pin.id);
+                if (hasFloor) goToPage(pin.floor_page, pin.label, pin.id);
+            });
+            pinLayer.appendChild(el);
+        });
+    }
+
+    function _renderOfficePins() {
+        fetch('/api/map/floor-people?campus=' + encodeURIComponent(currentCampus) + '&page=' + currentPage)
+            .then(function(r) { return r.json(); }).then(function(people) {
+                if (!people.length) return;
+                var byRoom = {};
+                people.forEach(function(p) {
+                    var key = p.room; if (!byRoom[key]) byRoom[key] = { x: p.x, y: p.y, people: [] }; byRoom[key].people.push(p);
+                });
+                Object.keys(byRoom).forEach(function(room) {
+                    var data = byRoom[room]; var count = data.people.length; var first = data.people[0];
+                    var pinX = data.x, pinY = data.y;
+                    if (currentBuildingId) {
+                        var crop = _findBuildingCrop(currentCampus, currentBuildingId);
+                        if (crop) { if (pinY < crop.y_start || pinY > crop.y_end) return; pinY = (pinY - crop.y_start) / (crop.y_end - crop.y_start) * 100; }
+                    }
+                    var el = document.createElement('div');
+                    el.className = 'fp-office-pin'; el.style.left = pinX + '%'; el.style.top = pinY + '%'; el.dataset.room = room;
+                    el.title = 'Room ' + room + ': ' + data.people.map(function(p){ return p.name; }).join(', ');
+                    el.innerHTML = '<span class="fp-office-dot">' + (count > 1 ? count : '') + '</span><span class="fp-office-label">' + esc(room) + '</span>';
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (count === 1) window.showPersonModal(first);
+                        else _showOfficePicker(data.people, room, el);
+                    });
+                    pinLayer.appendChild(el);
+                });
+            });
+    }
+
+    function _showOfficePicker(people, room, anchorEl) {
+        var old = document.getElementById('fp-office-picker'); if (old) old.remove();
+        var picker = document.createElement('div');
+        picker.id = 'fp-office-picker'; picker.className = 'fp-office-picker';
+        picker.innerHTML = '<div class="fp-picker-header">Room ' + esc(room) + ' <span class="fp-picker-count">(' + people.length + ' people)</span></div>';
+        people.forEach(function(p) {
+            var initials = (p.name || '?').split(/\s+/).map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
+            var item = document.createElement('div'); item.className = 'fp-picker-item';
+            item.innerHTML = (p.photo_url ? '<img src="' + esc(p.photo_url) + '" alt="" class="fp-picker-photo">' : '<span class="fp-picker-avatar">' + esc(initials) + '</span>')
+                + '<div class="fp-picker-info"><div class="fp-picker-name">' + esc(p.name) + '</div>'
+                + (p.title ? '<div class="fp-picker-title">' + esc(p.title) + '</div>' : '') + '</div>';
+            item.addEventListener('click', function(e) { e.stopPropagation(); picker.remove(); window.showPersonModal(p); });
+            picker.appendChild(item);
+        });
+        var pinRect = anchorEl.getBoundingClientRect();
+        var layerRect = pinLayer.getBoundingClientRect();
+        picker.style.left = (pinRect.left - layerRect.left + pinRect.width / 2) + 'px';
+        picker.style.top = (pinRect.bottom - layerRect.top + 4) + 'px';
+        pinLayer.appendChild(picker);
+        setTimeout(function() { document.addEventListener('click', function closePicker() { picker.remove(); document.removeEventListener('click', closePicker); }, { once: true }); }, 0);
+    }
+
+    function highlightPin(pinId) {
+        pinLayer.querySelectorAll('.fp-pin').forEach(function(el) { el.classList.toggle('fp-pin-active', el.dataset.pinId === pinId); });
+        buildingList.querySelectorAll('.fp-building-item').forEach(function(el) { el.classList.toggle('fp-building-active', el.dataset.pinId === pinId); });
+    }
+
+    document.getElementById('fp-zoom-in').addEventListener('click', function() { currentZoom = Math.min(currentZoom * 1.25, 5); applyZoom(); });
+    document.getElementById('fp-zoom-out').addEventListener('click', function() { currentZoom = Math.max(currentZoom * 0.8, 0.5); applyZoom(); });
+    document.getElementById('fp-zoom-fit').addEventListener('click', function() { currentZoom = 1; applyZoom(); });
+    function applyZoom() {
+        var svg = svgContainer.querySelector('svg'); if (!svg) return;
+        svg.style.width = (100 * currentZoom) + '%';
+        var rect = svg.getBoundingClientRect(); pinLayer.style.width = rect.width + 'px'; pinLayer.style.height = rect.height + 'px';
+    }
+
+    /* ── Building people lookup ───────────────────────── */
+    var input   = document.getElementById('map-people-q');
+    var btn     = document.getElementById('map-people-btn');
+    var results = document.getElementById('map-people-results');
+
+    function searchPeople(q) {
+        if (!q) { results.innerHTML = ''; return; }
+        results.innerHTML = '<p class="map-people-loading">Searching…</p>';
+        fetch('/api/map/people?q=' + encodeURIComponent(q)).then(function(r) { return r.json(); }).then(function(people) {
+            if (!people.length) { results.innerHTML = '<p class="map-people-empty">No results for "<strong>' + esc(q) + '</strong>".</p>'; return; }
+            var html = '<p class="map-people-count">' + people.length + (people.length >= 50 ? '+' : '') + ' people found</p><div class="map-people-grid">';
+            people.forEach(function(p) {
+                var initials = (p.name || '?').split(/\s+/).map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
+                var photo = p.photo_url ? '<img src="' + esc(p.photo_url) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="map-result-avatar">' + esc(initials) + '</div>';
+                html += '<div class="map-result-card"><div class="map-result-photo">' + photo + '</div><div class="map-result-info">'
+                    + '<div class="map-result-name">' + esc(p.name) + '</div>'
+                    + (p.title ? '<div class="map-result-title">' + esc(p.title) + '</div>' : '')
+                    + (p.office ? '<div class="map-result-office">📍 ' + esc(p.office) + '</div>' : '')
+                    + (p.email ? '<div class="map-result-email"><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></div>' : '')
+                    + (p.phone ? '<div class="map-result-phone">📞 ' + esc(p.phone) + '</div>' : '')
+                    + '</div></div>';
+            });
+            html += '</div>'; results.innerHTML = html;
+        }).catch(function() { results.innerHTML = '<p class="map-people-empty">Search failed.</p>'; });
+    }
+
+    btn.addEventListener('click', function() { searchPeople(input.value.trim()); });
+    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); searchPeople(input.value.trim()); } });
+    document.querySelectorAll('.map-people-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() { var q = chip.getAttribute('data-q'); input.value = q; searchPeople(q); });
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var deepQ = params.get('building') || params.get('q') || '';
+    if (deepQ) { input.value = deepQ; searchPeople(deepQ); }
+    var paramCampus = params.get('campus');
+    if (paramCampus) {
+        document.querySelectorAll('.campus-map-tab').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelector('[data-target="map-floor"]').classList.add('active');
+        document.querySelectorAll('.campus-map-wrap').forEach(function(w) { w.style.display = w.id === 'map-floor' ? '' : 'none'; });
+    }
+    </script>
+</body>
+</html>

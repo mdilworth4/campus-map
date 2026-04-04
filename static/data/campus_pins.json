@@ -1,0 +1,289 @@
+{
+  "_help": "Coordinates are percentages (0-100) of the PDF page. 'floor_page' is the 0-based PDF page number for the building's floor plan. Use ?edit=1 on /campus-map to fine-tune pin positions.",
+  "campuses": {
+    "LMC": {
+      "name": "Lee Main Campus",
+      "pdf_url": "https://www.cccc.edu/media/167/download",
+      "address": "1105 Kelly Drive, Sanford, NC 27330",
+      "total_pages": 11,
+      "pins": [
+        {
+          "id": "lmc-wilkinson",
+          "label": "Wilkinson Hall",
+          "code": "1",
+          "x": 21.0,
+          "y": 29.0,
+          "search": "Wilkinson",
+          "floor_page": 1
+        },
+        {
+          "id": "lmc-guided",
+          "label": "Guided Studies",
+          "code": "2",
+          "x": 18.0,
+          "y": 32.0,
+          "search": "Guided Studies",
+          "floor_page": 1
+        },
+        {
+          "id": "lmc-dalrymple",
+          "label": "Dalrymple Vet Tech",
+          "code": "4",
+          "x": 25.0,
+          "y": 28.0,
+          "search": "Dalrymple",
+          "floor_page": 2
+        },
+        {
+          "id": "lmc-vetmed",
+          "label": "Vet Med Tech Building",
+          "code": "5",
+          "x": 22.0,
+          "y": 33.0,
+          "search": "Veterinary Medical",
+          "floor_page": 3
+        },
+        {
+          "id": "lmc-library",
+          "label": "Library",
+          "code": "6",
+          "x": 24.0,
+          "y": 40.0,
+          "search": "Library",
+          "floor_page": 4
+        },
+        {
+          "id": "lmc-keller",
+          "label": "Keller Health Sciences",
+          "code": "7",
+          "x": 28.0,
+          "y": 44.0,
+          "search": "Keller Health",
+          "floor_page": 5
+        },
+        {
+          "id": "lmc-bell",
+          "label": "Bell Welcome Center",
+          "code": "8",
+          "x": 32.0,
+          "y": 40.0,
+          "search": "Bell Welcome",
+          "floor_page": 4
+        },
+        {
+          "id": "lmc-hockaday",
+          "label": "J.F. Hockaday Hall",
+          "code": "9",
+          "x": 30.0,
+          "y": 48.0,
+          "search": "Hockaday",
+          "floor_page": 6
+        },
+        {
+          "id": "lmc-vetlab",
+          "label": "Vet Lab & Dog Run",
+          "code": "10",
+          "x": 19.6,
+          "y": 35.4,
+          "search": "Vet Lab",
+          "floor_page": 6
+        },
+        {
+          "id": "lmc-budd",
+          "label": "Stacy Budd Hall",
+          "code": "11",
+          "x": 25.9,
+          "y": 53.1,
+          "search": "Stacy Budd",
+          "floor_page": 7
+        },
+        {
+          "id": "lmc-joyner",
+          "label": "Joyner Hall",
+          "code": "12",
+          "x": 13.7,
+          "y": 35.4,
+          "search": "Joyner",
+          "floor_page": 7
+        },
+        {
+          "id": "lmc-lett",
+          "label": "Lett Hall",
+          "code": "13",
+          "x": 23.3,
+          "y": 38.3,
+          "search": "Lett Hall",
+          "floor_page": 3
+        },
+        {
+          "id": "lmc-marchant",
+          "label": "Marchant Hall",
+          "code": "14",
+          "x": 28.6,
+          "y": 59.3,
+          "search": "Marchant",
+          "floor_page": 8
+        },
+        {
+          "id": "lmc-powell",
+          "label": "Powell Hall",
+          "code": "17",
+          "x": 20.7,
+          "y": 52.3,
+          "search": "Powell",
+          "floor_page": 9
+        },
+        {
+          "id": "lmc-security",
+          "label": "Campus Security",
+          "code": "CS",
+          "x": 20.2,
+          "y": 47.7,
+          "search": "Security",
+          "floor_page": null
+        },
+        {
+          "id": "lmc-lec",
+          "label": "Lee Early College",
+          "code": "LEC",
+          "x": 6.8,
+          "y": 38.6,
+          "search": "Lee Early",
+          "floor_page": null
+        },
+        {
+          "id": "lmc-dawcc",
+          "label": "Dennis A. Wicker Civic Center",
+          "code": "DAWCC",
+          "x": 46.2,
+          "y": 75.9,
+          "search": "Wicker Civic",
+          "floor_page": 10
+        },
+        {
+          "id": "lmc-moore",
+          "label": "Moore Manufacturing Center",
+          "code": "MOORE",
+          "x": 82.8,
+          "y": 81.3,
+          "search": "Moore Center",
+          "floor_page": null
+        }
+      ]
+    },
+    "HMC": {
+      "name": "Harnett Main Campus",
+      "pdf_url": "https://www.cccc.edu/media/168/download",
+      "address": "1075 E. Cornelius Harnett Blvd, Lillington, NC 27546",
+      "total_pages": 3,
+      "pins": [
+        {
+          "id": "hmc-coned",
+          "label": "Harnett Continuing Education",
+          "code": "31",
+          "x": 54.3,
+          "y": 37.8,
+          "search": "Continuing Education Harnett",
+          "floor_page": 1
+        },
+        {
+          "id": "hmc-etheridge",
+          "label": "Bob R. Etheridge Advanced Tech",
+          "code": "32",
+          "x": 47.6,
+          "y": 32.7,
+          "search": "Etheridge",
+          "floor_page": 1
+        },
+        {
+          "id": "hmc-miriello",
+          "label": "Samuel R. Miriello Building",
+          "code": "33",
+          "x": 58.9,
+          "y": 54.2,
+          "search": "Miriello",
+          "floor_page": 2
+        },
+        {
+          "id": "hmc-cosmetic",
+          "label": "Cosmetic Arts & Classroom Building",
+          "code": "39",
+          "x": 60.2,
+          "y": 72.2,
+          "search": "Cosmetic Arts Harnett",
+          "floor_page": 2
+        }
+      ]
+    },
+    "PMC": {
+      "name": "Chatham Main Campus (Pittsboro)",
+      "pdf_url": "https://www.cccc.edu/media/169/download",
+      "address": "764 West St, Pittsboro, NC 27312",
+      "total_pages": 4,
+      "pins": [
+        {
+          "id": "pmc-admin",
+          "label": "Chatham Administration",
+          "code": "41",
+          "x": 37.1,
+          "y": 52.4,
+          "search": "Chatham Administration",
+          "floor_page": 1
+        },
+        {
+          "id": "pmc-classroom",
+          "label": "General Classroom & Science Lab",
+          "code": "42",
+          "x": 35.1,
+          "y": 42.9,
+          "search": "Classroom Science Lab",
+          "floor_page": 2
+        },
+        {
+          "id": "pmc-lucier",
+          "label": "Lucier Hall",
+          "code": "45",
+          "x": 44.2,
+          "y": 38.7,
+          "search": "Lucier",
+          "floor_page": 3
+        },
+        {
+          "id": "pmc-library",
+          "label": "Chatham Community Library",
+          "code": "CCL",
+          "x": 56.1,
+          "y": 43.1,
+          "search": "Library Chatham",
+          "floor_page": 3
+        },
+        {
+          "id": "pmc-farm",
+          "label": "Student Farm",
+          "code": "SF",
+          "x": 18.1,
+          "y": 52.8,
+          "search": "Student Farm",
+          "floor_page": null
+        }
+      ]
+    },
+    "CHSC": {
+      "name": "Chatham Health Sciences Center",
+      "pdf_url": "https://www.cccc.edu/media/181/download",
+      "address": "75 Ballentrae Ct, Pittsboro, NC",
+      "total_pages": 2,
+      "pins": [
+        {
+          "id": "chsc-main",
+          "label": "Chatham Health Sciences Center",
+          "code": "",
+          "x": 21.7,
+          "y": 40.0,
+          "search": "Health Sciences Chatham",
+          "floor_page": 1
+        }
+      ]
+    }
+  }
+}

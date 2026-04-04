@@ -1,0 +1,1105 @@
+{
+  "LMC": {
+    "name": "Lee Main Campus",
+    "address": "1105 Kelly Drive, Sanford, NC 27330",
+    "center": [
+      35.470924,
+      -79.144276
+    ],
+    "zoom": 17,
+    "bounds": {
+      "south": 35.462817,
+      "north": 35.474743,
+      "west": -79.147696,
+      "east": -79.138884
+    },
+    "buildings": [
+      {
+        "id": "lmc-wilkinson",
+        "label": "Wilkinson Hall",
+        "code": "1",
+        "lat": 35.471847,
+        "lng": -79.14352,
+        "floor_page": 1,
+        "search": "Wilkinson",
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 47
+        },
+        "rotation": -52,
+        "osm_bounds": {
+          "south": 35.4713679,
+          "north": 35.4723854,
+          "west": -79.14400830000001,
+          "east": -79.14287759999999
+        }
+      },
+      {
+        "id": "lmc-guided",
+        "label": "Guided Studies",
+        "code": "2",
+        "lat": 35.47193,
+        "lng": -79.14417,
+        "floor_page": 1,
+        "search": "Guided Studies",
+        "svg_crop": {
+          "y_start": 56,
+          "y_end": 92
+        },
+        "rotation": -52,
+        "osm_bounds": {
+          "south": 35.4717919,
+          "north": 35.472158300000004,
+          "west": -79.1443903,
+          "east": -79.143945
+        }
+      },
+      {
+        "id": "lmc-dalrymple",
+        "label": "Dalrymple Vet Tech",
+        "code": "4",
+        "lat": 35.472743,
+        "lng": -79.144082,
+        "floor_page": 2,
+        "search": "Dalrymple",
+        "rotation": 40,
+        "osm_bounds": {
+          "south": 35.4725853,
+          "north": 35.4730524,
+          "west": -79.1443022,
+          "east": -79.14377479999999
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 94
+        }
+      },
+      {
+        "id": "lmc-vetmed",
+        "label": "Vet Med Tech Building",
+        "code": "5",
+        "lat": 35.472413,
+        "lng": -79.143526,
+        "floor_page": 3,
+        "search": "Veterinary Medical",
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 57
+        },
+        "rotation": 39,
+        "osm_bounds": {
+          "south": 35.4719504,
+          "north": 35.472734,
+          "west": -79.1440596,
+          "east": -79.14316339999999
+        }
+      },
+      {
+        "id": "lmc-library",
+        "label": "Library",
+        "code": "6",
+        "lat": 35.471248,
+        "lng": -79.143972,
+        "floor_page": 4,
+        "search": "Library",
+        "svg_crop": {
+          "y_start": 12,
+          "y_end": 48
+        },
+        "rotation": 39,
+        "osm_bounds": {
+          "south": 35.4709538,
+          "north": 35.4715317,
+          "west": -79.1442478,
+          "east": -79.1435209
+        }
+      },
+      {
+        "id": "lmc-keller",
+        "label": "Keller Health Sciences",
+        "code": "7",
+        "lat": 35.468287,
+        "lng": -79.143737,
+        "floor_page": 5,
+        "search": "Keller Health",
+        "rotation": 0,
+        "osm_bounds": {
+          "south": 35.4681907,
+          "north": 35.4685265,
+          "west": -79.1441659,
+          "east": -79.14329169999999
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 94
+        }
+      },
+      {
+        "id": "lmc-bell",
+        "label": "Bell Welcome Center",
+        "code": "8",
+        "lat": 35.470942,
+        "lng": -79.14437,
+        "floor_page": 4,
+        "search": "Bell Welcome",
+        "svg_crop": {
+          "y_start": 53,
+          "y_end": 94
+        },
+        "rotation": -52,
+        "osm_bounds": {
+          "south": 35.470665499999996,
+          "north": 35.4711548,
+          "west": -79.1446722,
+          "east": -79.14410649999999
+        }
+      },
+      {
+        "id": "lmc-hockaday",
+        "label": "J.F. Hockaday Hall",
+        "code": "9",
+        "lat": 35.471451,
+        "lng": -79.144605,
+        "floor_page": 6,
+        "search": "Hockaday",
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 54
+        },
+        "rotation": -52,
+        "osm_bounds": {
+          "south": 35.4710927,
+          "north": 35.4718766,
+          "west": -79.14495600000001,
+          "east": -79.1440439
+        }
+      },
+      {
+        "id": "lmc-vetlab",
+        "label": "Vet Lab & Dog Run",
+        "code": "10",
+        "lat": 35.472645,
+        "lng": -79.143814,
+        "floor_page": 6,
+        "search": "Vet Lab",
+        "svg_crop": {
+          "y_start": 60,
+          "y_end": 82
+        },
+        "rotation": 40,
+        "osm_bounds": {
+          "south": 35.4725049,
+          "north": 35.472889,
+          "west": -79.1440544,
+          "east": -79.1436087
+        }
+      },
+      {
+        "id": "lmc-budd",
+        "label": "Stacy Budd Hall",
+        "code": "11",
+        "lat": 35.470658,
+        "lng": -79.144956,
+        "floor_page": 7,
+        "search": "Stacy Budd",
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 53
+        },
+        "rotation": 38,
+        "osm_bounds": {
+          "south": 35.470359699999996,
+          "north": 35.4710843,
+          "west": -79.14522790000001,
+          "east": -79.14470829999999
+        }
+      },
+      {
+        "id": "lmc-joyner",
+        "label": "Joyner Hall",
+        "code": "12",
+        "lat": 35.472699,
+        "lng": -79.144707,
+        "floor_page": 7,
+        "search": "Joyner",
+        "svg_crop": {
+          "y_start": 64,
+          "y_end": 92
+        },
+        "rotation": -51,
+        "osm_bounds": {
+          "south": 35.4720683,
+          "north": 35.4732835,
+          "west": -79.1452783,
+          "east": -79.14395599999999
+        }
+      },
+      {
+        "id": "lmc-lett",
+        "label": "Lett Hall",
+        "code": "13",
+        "lat": 35.472149,
+        "lng": -79.143824,
+        "floor_page": 3,
+        "search": "Lett Hall",
+        "svg_crop": {
+          "y_start": 57,
+          "y_end": 88
+        },
+        "rotation": 39,
+        "osm_bounds": {
+          "south": 35.4719504,
+          "north": 35.472734,
+          "west": -79.1440596,
+          "east": -79.14316339999999
+        }
+      },
+      {
+        "id": "lmc-marchant",
+        "label": "Marchant Hall",
+        "code": "14",
+        "lat": 35.469943,
+        "lng": -79.145339,
+        "floor_page": 8,
+        "search": "Marchant",
+        "rotation": -51,
+        "osm_bounds": {
+          "south": 35.4697402,
+          "north": 35.4704785,
+          "west": -79.1455703,
+          "east": -79.14496609999999
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 46
+        }
+      },
+      {
+        "id": "lmc-powell",
+        "label": "Powell Hall",
+        "code": "17",
+        "lat": 35.470987,
+        "lng": -79.145299,
+        "floor_page": 9,
+        "search": "Powell",
+        "rotation": 39,
+        "osm_bounds": {
+          "south": 35.470748799999996,
+          "north": 35.471394000000004,
+          "west": -79.145666,
+          "east": -79.1448959
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 53
+        }
+      },
+      {
+        "id": "lmc-security",
+        "label": "Campus Security",
+        "code": "CS",
+        "lat": 35.471404,
+        "lng": -79.144825,
+        "floor_page": null,
+        "search": "Security",
+        "rotation": 38,
+        "osm_bounds": {
+          "south": 35.4710927,
+          "north": 35.4718766,
+          "west": -79.14495600000001,
+          "east": -79.1440439
+        }
+      },
+      {
+        "id": "lmc-lec",
+        "label": "Lee Early College",
+        "code": "LEC",
+        "lat": 35.472625,
+        "lng": -79.145696,
+        "floor_page": null,
+        "search": "Lee Early",
+        "rotation": 41,
+        "osm_bounds": {
+          "south": 35.4725171,
+          "north": 35.4731443,
+          "west": -79.14584040000001,
+          "east": -79.14511449999999
+        }
+      },
+      {
+        "id": "lmc-dawcc",
+        "label": "Dennis A. Wicker Civic Center",
+        "code": "DAWCC",
+        "lat": 35.467844,
+        "lng": -79.145651,
+        "floor_page": 10,
+        "search": "Wicker Civic",
+        "rotation": 35,
+        "osm_bounds": {
+          "south": 35.467318399999996,
+          "north": 35.468352100000004,
+          "west": -79.1460062,
+          "east": -79.1448716
+        },
+        "svg_crop": {
+          "y_start": 18,
+          "y_end": 88
+        }
+      },
+      {
+        "id": "lmc-moore",
+        "label": "Moore Manufacturing Center",
+        "code": "MOORE",
+        "lat": 35.464817,
+        "lng": -79.140884,
+        "floor_page": null,
+        "search": "Moore Center",
+        "rotation": 38
+      }
+    ],
+    "floor_plans": [
+      {
+        "page": 1,
+        "svg": "lmc_p1.svg",
+        "building": "Wilkinson Hall",
+        "building_id": "lmc-wilkinson",
+        "center": [
+          35.4718267,
+          -79.143544
+        ],
+        "overlay_bounds": {
+          "south": 35.4717078,
+          "north": 35.4719456,
+          "west": -79.1438759,
+          "east": -79.1432121
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 47
+        },
+        "rotation": -52
+      },
+      {
+        "page": 1,
+        "svg": "lmc_p1.svg",
+        "building": "Guided Studies",
+        "building_id": "lmc-guided",
+        "center": [
+          35.4720068,
+          -79.1441806
+        ],
+        "overlay_bounds": {
+          "south": 35.4719419,
+          "north": 35.4720717,
+          "west": -79.1443465,
+          "east": -79.1440147
+        },
+        "svg_crop": {
+          "y_start": 56,
+          "y_end": 92
+        },
+        "rotation": -52
+      },
+      {
+        "page": 2,
+        "svg": "lmc_p2.svg",
+        "building": "Dalrymple Vet Tech",
+        "building_id": "lmc-dalrymple",
+        "center": [
+          35.4727948,
+          -79.1439834
+        ],
+        "overlay_bounds": {
+          "south": 35.4726507,
+          "north": 35.4729389,
+          "west": -79.1441493,
+          "east": -79.1438175
+        },
+        "rotation": 40,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 94
+        }
+      },
+      {
+        "page": 3,
+        "svg": "lmc_p3.svg",
+        "building": "Vet Med Tech Building",
+        "building_id": "lmc-vetmed",
+        "center": [
+          35.472413,
+          -79.143526
+        ],
+        "overlay_bounds": {
+          "south": 35.472271,
+          "north": 35.472555,
+          "west": -79.1438302,
+          "east": -79.1432218
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 57
+        },
+        "rotation": 39
+      },
+      {
+        "page": 3,
+        "svg": "lmc_p3.svg",
+        "building": "Lett Hall",
+        "building_id": "lmc-lett",
+        "center": [
+          35.472149,
+          -79.143824
+        ],
+        "overlay_bounds": {
+          "south": 35.4720466,
+          "north": 35.4722514,
+          "west": -79.1441282,
+          "east": -79.1435198
+        },
+        "svg_crop": {
+          "y_start": 57,
+          "y_end": 88
+        },
+        "rotation": 39
+      },
+      {
+        "page": 4,
+        "svg": "lmc_p4.svg",
+        "building": "Library",
+        "building_id": "lmc-library",
+        "center": [
+          35.4712455,
+          -79.143945
+        ],
+        "overlay_bounds": {
+          "south": 35.4711158,
+          "north": 35.4713752,
+          "west": -79.1442769,
+          "east": -79.1436131
+        },
+        "svg_crop": {
+          "y_start": 12,
+          "y_end": 48
+        },
+        "rotation": 39
+      },
+      {
+        "page": 4,
+        "svg": "lmc_p4.svg",
+        "building": "Bell Welcome Center",
+        "building_id": "lmc-bell",
+        "center": [
+          35.470942,
+          -79.14437
+        ],
+        "overlay_bounds": {
+          "south": 35.4708435,
+          "north": 35.4710405,
+          "west": -79.1445912,
+          "east": -79.1441488
+        },
+        "svg_crop": {
+          "y_start": 53,
+          "y_end": 94
+        },
+        "rotation": -52
+      },
+      {
+        "page": 5,
+        "svg": "lmc_p5.svg",
+        "building": "Keller Health Sciences",
+        "building_id": "lmc-keller",
+        "center": [
+          35.468348,
+          -79.1437307
+        ],
+        "overlay_bounds": {
+          "south": 35.4681798,
+          "north": 35.4685162,
+          "west": -79.1439243,
+          "east": -79.1435371
+        },
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 94
+        }
+      },
+      {
+        "page": 6,
+        "svg": "lmc_p6.svg",
+        "building": "J.F. Hockaday Hall",
+        "building_id": "lmc-hockaday",
+        "center": [
+          35.47153,
+          -79.14465
+        ],
+        "overlay_bounds": {
+          "south": 35.4713922,
+          "north": 35.4716678,
+          "west": -79.1449542,
+          "east": -79.1443458
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 54
+        },
+        "rotation": -52
+      },
+      {
+        "building": "Vet Lab & Dog Run",
+        "building_id": "lmc-vetlab",
+        "page": 6,
+        "svg": "lmc_p6.svg",
+        "svg_crop": {
+          "y_start": 60,
+          "y_end": 82
+        },
+        "overlay_bounds": {
+          "south": 35.4726419,
+          "north": 35.4727245,
+          "west": -79.14403,
+          "east": -79.1436982
+        },
+        "rotation": 40,
+        "center": [
+          35.4726832,
+          -79.1438641
+        ]
+      },
+      {
+        "page": 7,
+        "svg": "lmc_p7.svg",
+        "building": "Stacy Budd Hall",
+        "building_id": "lmc-budd",
+        "center": [
+          35.4706575,
+          -79.1448614
+        ],
+        "overlay_bounds": {
+          "south": 35.4705404,
+          "north": 35.4707746,
+          "west": -79.1451379,
+          "east": -79.1445849
+        },
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 53
+        },
+        "rotation": 38
+      },
+      {
+        "page": 7,
+        "svg": "lmc_p7.svg",
+        "building": "Joyner Hall",
+        "building_id": "lmc-joyner",
+        "center": [
+          35.4726477,
+          -79.1447057
+        ],
+        "overlay_bounds": {
+          "south": 35.4725552,
+          "north": 35.4727402,
+          "west": -79.1450099,
+          "east": -79.1444015
+        },
+        "svg_crop": {
+          "y_start": 64,
+          "y_end": 92
+        },
+        "rotation": -51
+      },
+      {
+        "page": 8,
+        "svg": "lmc_p8.svg",
+        "building": "Marchant Hall",
+        "building_id": "lmc-marchant",
+        "center": [
+          35.469943,
+          -79.145339
+        ],
+        "overlay_bounds": {
+          "south": 35.4698277,
+          "north": 35.4700583,
+          "west": -79.1456709,
+          "east": -79.1450071
+        },
+        "rotation": -51,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 46
+        },
+        "floor": 1
+      },
+      {
+        "page": 9,
+        "svg": "lmc_p9.svg",
+        "building": "Powell Hall",
+        "building_id": "lmc-powell",
+        "center": [
+          35.4710604,
+          -79.1452828
+        ],
+        "overlay_bounds": {
+          "south": 35.4709316,
+          "north": 35.4711892,
+          "west": -79.145587,
+          "east": -79.1449786
+        },
+        "rotation": 39,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 53
+        },
+        "floor": 1
+      },
+      {
+        "page": 10,
+        "svg": "lmc_p10.svg",
+        "building": "Dennis A. Wicker Civic Center",
+        "building_id": "lmc-dawcc",
+        "center": [
+          35.4678227,
+          -79.1455014
+        ],
+        "overlay_bounds": {
+          "south": 35.4675704,
+          "north": 35.468075,
+          "west": -79.1458332,
+          "east": -79.1451696
+        },
+        "rotation": 35,
+        "svg_crop": {
+          "y_start": 18,
+          "y_end": 88
+        }
+      },
+      {
+        "page": 8,
+        "svg": "lmc_p8.svg",
+        "building": "Marchant Hall (2nd Floor)",
+        "building_id": "lmc-marchant-f2",
+        "center": [
+          35.469943,
+          -79.145339
+        ],
+        "overlay_bounds": {
+          "south": 35.4697592,
+          "north": 35.4701268,
+          "west": -79.1456709,
+          "east": -79.1450071
+        },
+        "rotation": -51,
+        "svg_crop": {
+          "y_start": 46,
+          "y_end": 97
+        },
+        "floor": 2
+      },
+      {
+        "page": 9,
+        "svg": "lmc_p9.svg",
+        "building": "Powell Hall (2nd Floor)",
+        "building_id": "lmc-powell-f2",
+        "center": [
+          35.4710604,
+          -79.1452828
+        ],
+        "overlay_bounds": {
+          "south": 35.4709316,
+          "north": 35.4711892,
+          "west": -79.145587,
+          "east": -79.1449786
+        },
+        "rotation": 39,
+        "svg_crop": {
+          "y_start": 55,
+          "y_end": 94
+        },
+        "floor": 2
+      }
+    ]
+  },
+  "HMC": {
+    "name": "Harnett Main Campus",
+    "address": "1075 E Cornelius Harnett Blvd, Lillington, NC 27546",
+    "center": [
+      35.411625,
+      -78.786048
+    ],
+    "zoom": 17,
+    "bounds": {
+      "south": 35.409366,
+      "north": 35.413884,
+      "west": -78.78985,
+      "east": -78.782247
+    },
+    "buildings": [
+      {
+        "id": "hmc-coned",
+        "label": "Harnett Continuing Education",
+        "code": "31",
+        "lat": 35.411584,
+        "lng": -78.784847,
+        "floor_page": 1,
+        "search": "Continuing Education Harnett",
+        "svg_crop": {
+          "y_start": 7,
+          "y_end": 38
+        },
+        "rotation": 35
+      },
+      {
+        "id": "hmc-etheridge",
+        "label": "Bob R. Etheridge Advanced Tech",
+        "code": "32",
+        "lat": 35.411884,
+        "lng": -78.784247,
+        "floor_page": 1,
+        "search": "Etheridge",
+        "svg_crop": {
+          "y_start": 55,
+          "y_end": 90
+        },
+        "rotation": 35
+      },
+      {
+        "id": "hmc-miriello",
+        "label": "Samuel R. Miriello Building",
+        "code": "33",
+        "lat": 35.411666,
+        "lng": -78.78785,
+        "floor_page": 2,
+        "search": "Miriello",
+        "svg_crop": {
+          "y_start": 10,
+          "y_end": 42
+        },
+        "rotation": 35
+      },
+      {
+        "id": "hmc-cosmetic",
+        "label": "Cosmetic Arts & Classroom Building",
+        "code": "39",
+        "lat": 35.411366,
+        "lng": -78.78725,
+        "floor_page": 2,
+        "search": "Cosmetic Arts Harnett",
+        "svg_crop": {
+          "y_start": 53,
+          "y_end": 90
+        },
+        "rotation": 35
+      }
+    ],
+    "floor_plans": [
+      {
+        "page": 1,
+        "svg": "hmc_p1.svg",
+        "building": "Harnett Continuing Education",
+        "building_id": "hmc-coned",
+        "center": [
+          35.411584,
+          -78.784847
+        ],
+        "overlay_bounds": {
+          "south": 35.4114869,
+          "north": 35.4116811,
+          "west": -78.7851233,
+          "east": -78.7845707
+        },
+        "svg_crop": {
+          "y_start": 7,
+          "y_end": 38
+        },
+        "rotation": 35
+      },
+      {
+        "page": 1,
+        "svg": "hmc_p1.svg",
+        "building": "Bob R. Etheridge Advanced Tech",
+        "building_id": "hmc-etheridge",
+        "center": [
+          35.411884,
+          -78.784247
+        ],
+        "overlay_bounds": {
+          "south": 35.4117876,
+          "north": 35.4119804,
+          "west": -78.7844902,
+          "east": -78.7840038
+        },
+        "svg_crop": {
+          "y_start": 55,
+          "y_end": 90
+        },
+        "rotation": 35
+      },
+      {
+        "page": 2,
+        "svg": "hmc_p2.svg",
+        "building": "Samuel R. Miriello Building",
+        "building_id": "hmc-miriello",
+        "center": [
+          35.411666,
+          -78.78785
+        ],
+        "overlay_bounds": {
+          "south": 35.4115758,
+          "north": 35.4117562,
+          "west": -78.7880987,
+          "east": -78.7876013
+        },
+        "svg_crop": {
+          "y_start": 10,
+          "y_end": 42
+        },
+        "rotation": 35
+      },
+      {
+        "page": 2,
+        "svg": "hmc_p2.svg",
+        "building": "Cosmetic Arts & Classroom Building",
+        "building_id": "hmc-cosmetic",
+        "center": [
+          35.411366,
+          -78.78725
+        ],
+        "overlay_bounds": {
+          "south": 35.4112664,
+          "north": 35.4114656,
+          "west": -78.7874877,
+          "east": -78.7870123
+        },
+        "svg_crop": {
+          "y_start": 53,
+          "y_end": 90
+        },
+        "rotation": 35
+      }
+    ]
+  },
+  "PMC": {
+    "name": "Chatham Main Campus (Pittsboro)",
+    "address": "764 West Street, Pittsboro, NC 27312",
+    "center": [
+      35.723377,
+      -79.189959
+    ],
+    "zoom": 17,
+    "bounds": {
+      "south": 35.7208,
+      "north": 35.725634,
+      "west": -79.19365,
+      "east": -79.186781
+    },
+    "buildings": [
+      {
+        "id": "pmc-admin",
+        "label": "Chatham Administration",
+        "code": "41",
+        "lat": 35.7228,
+        "lng": -79.190264,
+        "floor_page": 1,
+        "search": "Chatham Administration",
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 90
+        }
+      },
+      {
+        "id": "pmc-classroom",
+        "label": "General Classroom & Science Lab",
+        "code": "42",
+        "lat": 35.723634,
+        "lng": -79.190319,
+        "floor_page": 2,
+        "search": "Classroom Science Lab",
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 92
+        }
+      },
+      {
+        "id": "pmc-lucier",
+        "label": "Lucier Hall",
+        "code": "45",
+        "lat": 35.723616,
+        "lng": -79.188781,
+        "floor_page": 3,
+        "search": "Lucier",
+        "svg_crop": {
+          "y_start": 7,
+          "y_end": 32
+        },
+        "rotation": 0
+      },
+      {
+        "id": "pmc-library",
+        "label": "Chatham Community Library",
+        "code": "CCL",
+        "lat": 35.723616,
+        "lng": -79.188781,
+        "floor_page": 3,
+        "search": "Library Chatham",
+        "svg_crop": {
+          "y_start": 38,
+          "y_end": 68
+        },
+        "rotation": 0
+      },
+      {
+        "id": "pmc-farm",
+        "label": "Student Farm",
+        "code": "SF",
+        "lat": 35.723218,
+        "lng": -79.19165,
+        "floor_page": null,
+        "search": "Student Farm"
+      }
+    ],
+    "floor_plans": [
+      {
+        "page": 1,
+        "svg": "pmc_p1.svg",
+        "building": "Chatham Administration",
+        "building_id": "pmc-admin",
+        "center": [
+          35.7228,
+          -79.190264
+        ],
+        "overlay_bounds": {
+          "south": 35.7226494,
+          "north": 35.7229506,
+          "west": -79.1904471,
+          "east": -79.1900809
+        },
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 90
+        }
+      },
+      {
+        "page": 2,
+        "svg": "pmc_p2.svg",
+        "building": "General Classroom & Science Lab",
+        "building_id": "pmc-classroom",
+        "center": [
+          35.723634,
+          -79.190319
+        ],
+        "overlay_bounds": {
+          "south": 35.7234794,
+          "north": 35.7237886,
+          "west": -79.1905021,
+          "east": -79.1901359
+        },
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 14,
+          "y_end": 92
+        }
+      },
+      {
+        "page": 3,
+        "svg": "pmc_p3.svg",
+        "building": "Lucier Hall",
+        "building_id": "pmc-lucier",
+        "center": [
+          35.723616,
+          -79.188781
+        ],
+        "overlay_bounds": {
+          "south": 35.7235455,
+          "north": 35.7236865,
+          "west": -79.1890307,
+          "east": -79.1885313
+        },
+        "svg_crop": {
+          "y_start": 7,
+          "y_end": 32
+        },
+        "rotation": 0
+      },
+      {
+        "page": 3,
+        "svg": "pmc_p3.svg",
+        "building": "Chatham Community Library",
+        "building_id": "pmc-library",
+        "center": [
+          35.723616,
+          -79.188781
+        ],
+        "overlay_bounds": {
+          "south": 35.7235409,
+          "north": 35.7236911,
+          "west": -79.1890029,
+          "east": -79.1885591
+        },
+        "svg_crop": {
+          "y_start": 38,
+          "y_end": 68
+        },
+        "rotation": 0
+      }
+    ]
+  },
+  "CHSC": {
+    "name": "Chatham Health Sciences Center",
+    "address": "75 Ballentrae Court, Siler City, NC 27344",
+    "center": [
+      35.7252,
+      -79.425458
+    ],
+    "zoom": 17,
+    "bounds": {
+      "south": 35.7232,
+      "north": 35.7272,
+      "west": -79.427458,
+      "east": -79.423458
+    },
+    "buildings": [
+      {
+        "id": "chsc-main",
+        "label": "Chatham Health Sciences Center",
+        "code": "",
+        "lat": 35.7252,
+        "lng": -79.425458,
+        "floor_page": 1,
+        "search": "Health Sciences Chatham",
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 10,
+          "y_end": 72
+        }
+      }
+    ],
+    "floor_plans": [
+      {
+        "page": 1,
+        "svg": "chsc_p1.svg",
+        "building": "Chatham Health Sciences Center",
+        "building_id": "chsc-main",
+        "center": [
+          35.7252,
+          -79.425458
+        ],
+        "overlay_bounds": {
+          "south": 35.7251069,
+          "north": 35.7252931,
+          "west": -79.4255967,
+          "east": -79.4253193
+        },
+        "rotation": 0,
+        "svg_crop": {
+          "y_start": 10,
+          "y_end": 72
+        }
+      }
+    ]
+  }
+}
