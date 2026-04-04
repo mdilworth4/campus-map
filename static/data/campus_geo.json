@@ -360,7 +360,7 @@
     "floor_plans": [
       {
         "page": 1,
-        "svg": "lmc_p1.svg",
+        "svg": "lmc-wilkinson.svg",
         "building": "Wilkinson Hall",
         "building_id": "lmc-wilkinson",
         "center": [
@@ -373,15 +373,11 @@
           "west": -79.1438759,
           "east": -79.1432121
         },
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 47
-        },
         "rotation": -52
       },
       {
         "page": 1,
-        "svg": "lmc_p1.svg",
+        "svg": "lmc-guided.svg",
         "building": "Guided Studies",
         "building_id": "lmc-guided",
         "center": [
@@ -394,15 +390,11 @@
           "west": -79.1443465,
           "east": -79.1440147
         },
-        "svg_crop": {
-          "y_start": 56,
-          "y_end": 92
-        },
         "rotation": -52
       },
       {
         "page": 2,
-        "svg": "lmc_p2.svg",
+        "svg": "lmc-dalrymple.svg",
         "building": "Dalrymple Vet Tech",
         "building_id": "lmc-dalrymple",
         "center": [
@@ -415,15 +407,11 @@
           "west": -79.1441493,
           "east": -79.1438175
         },
-        "rotation": 40,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 94
-        }
+        "rotation": 40
       },
       {
         "page": 3,
-        "svg": "lmc_p3.svg",
+        "svg": "lmc-vetmed.svg",
         "building": "Vet Med Tech Building",
         "building_id": "lmc-vetmed",
         "center": [
@@ -436,15 +424,11 @@
           "west": -79.1438302,
           "east": -79.1432218
         },
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 57
-        },
         "rotation": 39
       },
       {
         "page": 3,
-        "svg": "lmc_p3.svg",
+        "svg": "lmc-lett.svg",
         "building": "Lett Hall",
         "building_id": "lmc-lett",
         "center": [
@@ -457,15 +441,11 @@
           "west": -79.1441282,
           "east": -79.1435198
         },
-        "svg_crop": {
-          "y_start": 57,
-          "y_end": 88
-        },
         "rotation": 39
       },
       {
         "page": 4,
-        "svg": "lmc_p4.svg",
+        "svg": "lmc-library.svg",
         "building": "Library",
         "building_id": "lmc-library",
         "center": [
@@ -478,15 +458,11 @@
           "west": -79.1442769,
           "east": -79.1436131
         },
-        "svg_crop": {
-          "y_start": 12,
-          "y_end": 48
-        },
         "rotation": 39
       },
       {
         "page": 4,
-        "svg": "lmc_p4.svg",
+        "svg": "lmc-bell.svg",
         "building": "Bell Welcome Center",
         "building_id": "lmc-bell",
         "center": [
@@ -499,15 +475,11 @@
           "west": -79.1445912,
           "east": -79.1441488
         },
-        "svg_crop": {
-          "y_start": 53,
-          "y_end": 94
-        },
         "rotation": -52
       },
       {
         "page": 5,
-        "svg": "lmc_p5.svg",
+        "svg": "lmc-keller.svg",
         "building": "Keller Health Sciences",
         "building_id": "lmc-keller",
         "center": [
@@ -520,15 +492,11 @@
           "west": -79.1439243,
           "east": -79.1435371
         },
-        "rotation": 0,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 94
-        }
+        "rotation": 0
       },
       {
         "page": 6,
-        "svg": "lmc_p6.svg",
+        "svg": "lmc-hockaday.svg",
         "building": "J.F. Hockaday Hall",
         "building_id": "lmc-hockaday",
         "center": [
@@ -541,21 +509,13 @@
           "west": -79.1449542,
           "east": -79.1443458
         },
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 54
-        },
         "rotation": -52
       },
       {
         "building": "Vet Lab & Dog Run",
         "building_id": "lmc-vetlab",
         "page": 6,
-        "svg": "lmc_p6.svg",
-        "svg_crop": {
-          "y_start": 60,
-          "y_end": 82
-        },
+        "svg": "lmc-vetlab.svg",
         "overlay_bounds": {
           "south": 35.4726419,
           "north": 35.4727245,
@@ -570,7 +530,7 @@
       },
       {
         "page": 7,
-        "svg": "lmc_p7.svg",
+        "svg": "lmc-budd.svg",
         "building": "Stacy Budd Hall",
         "building_id": "lmc-budd",
         "center": [
@@ -583,15 +543,11 @@
           "west": -79.1451379,
           "east": -79.1445849
         },
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 53
-        },
         "rotation": 38
       },
       {
         "page": 7,
-        "svg": "lmc_p7.svg",
+        "svg": "lmc-joyner.svg",
         "building": "Joyner Hall",
         "building_id": "lmc-joyner",
         "center": [
@@ -604,15 +560,11 @@
           "west": -79.1450099,
           "east": -79.1444015
         },
-        "svg_crop": {
-          "y_start": 64,
-          "y_end": 92
-        },
         "rotation": -51
       },
       {
         "page": 8,
-        "svg": "lmc_p8.svg",
+        "svg": "lmc-marchant.svg",
         "building": "Marchant Hall",
         "building_id": "lmc-marchant",
         "center": [
@@ -626,15 +578,11 @@
           "east": -79.1450071
         },
         "rotation": -51,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 46
-        },
         "floor": 1
       },
       {
         "page": 9,
-        "svg": "lmc_p9.svg",
+        "svg": "lmc-powell.svg",
         "building": "Powell Hall",
         "building_id": "lmc-powell",
         "center": [
@@ -648,15 +596,11 @@
           "east": -79.1449786
         },
         "rotation": 39,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 53
-        },
         "floor": 1
       },
       {
         "page": 10,
-        "svg": "lmc_p10.svg",
+        "svg": "lmc-dawcc.svg",
         "building": "Dennis A. Wicker Civic Center",
         "building_id": "lmc-dawcc",
         "center": [
@@ -669,15 +613,11 @@
           "west": -79.1458332,
           "east": -79.1451696
         },
-        "rotation": 35,
-        "svg_crop": {
-          "y_start": 18,
-          "y_end": 88
-        }
+        "rotation": 35
       },
       {
         "page": 8,
-        "svg": "lmc_p8.svg",
+        "svg": "lmc-marchant-f2.svg",
         "building": "Marchant Hall (2nd Floor)",
         "building_id": "lmc-marchant-f2",
         "center": [
@@ -691,15 +631,11 @@
           "east": -79.1450071
         },
         "rotation": -51,
-        "svg_crop": {
-          "y_start": 46,
-          "y_end": 97
-        },
         "floor": 2
       },
       {
         "page": 9,
-        "svg": "lmc_p9.svg",
+        "svg": "lmc-powell-f2.svg",
         "building": "Powell Hall (2nd Floor)",
         "building_id": "lmc-powell-f2",
         "center": [
@@ -713,10 +649,6 @@
           "east": -79.1449786
         },
         "rotation": 39,
-        "svg_crop": {
-          "y_start": 55,
-          "y_end": 94
-        },
         "floor": 2
       }
     ]
@@ -796,7 +728,7 @@
     "floor_plans": [
       {
         "page": 1,
-        "svg": "hmc_p1.svg",
+        "svg": "hmc-coned.svg",
         "building": "Harnett Continuing Education",
         "building_id": "hmc-coned",
         "center": [
@@ -809,15 +741,11 @@
           "west": -78.7851233,
           "east": -78.7845707
         },
-        "svg_crop": {
-          "y_start": 7,
-          "y_end": 38
-        },
         "rotation": 35
       },
       {
         "page": 1,
-        "svg": "hmc_p1.svg",
+        "svg": "hmc-etheridge.svg",
         "building": "Bob R. Etheridge Advanced Tech",
         "building_id": "hmc-etheridge",
         "center": [
@@ -830,15 +758,11 @@
           "west": -78.7844902,
           "east": -78.7840038
         },
-        "svg_crop": {
-          "y_start": 55,
-          "y_end": 90
-        },
         "rotation": 35
       },
       {
         "page": 2,
-        "svg": "hmc_p2.svg",
+        "svg": "hmc-miriello.svg",
         "building": "Samuel R. Miriello Building",
         "building_id": "hmc-miriello",
         "center": [
@@ -851,15 +775,11 @@
           "west": -78.7880987,
           "east": -78.7876013
         },
-        "svg_crop": {
-          "y_start": 10,
-          "y_end": 42
-        },
         "rotation": 35
       },
       {
         "page": 2,
-        "svg": "hmc_p2.svg",
+        "svg": "hmc-cosmetic.svg",
         "building": "Cosmetic Arts & Classroom Building",
         "building_id": "hmc-cosmetic",
         "center": [
@@ -871,10 +791,6 @@
           "north": 35.4114656,
           "west": -78.7874877,
           "east": -78.7870123
-        },
-        "svg_crop": {
-          "y_start": 53,
-          "y_end": 90
         },
         "rotation": 35
       }
@@ -964,7 +880,7 @@
     "floor_plans": [
       {
         "page": 1,
-        "svg": "pmc_p1.svg",
+        "svg": "pmc-admin.svg",
         "building": "Chatham Administration",
         "building_id": "pmc-admin",
         "center": [
@@ -977,15 +893,11 @@
           "west": -79.1904471,
           "east": -79.1900809
         },
-        "rotation": 0,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 90
-        }
+        "rotation": 0
       },
       {
         "page": 2,
-        "svg": "pmc_p2.svg",
+        "svg": "pmc-classroom.svg",
         "building": "General Classroom & Science Lab",
         "building_id": "pmc-classroom",
         "center": [
@@ -998,15 +910,11 @@
           "west": -79.1905021,
           "east": -79.1901359
         },
-        "rotation": 0,
-        "svg_crop": {
-          "y_start": 14,
-          "y_end": 92
-        }
+        "rotation": 0
       },
       {
         "page": 3,
-        "svg": "pmc_p3.svg",
+        "svg": "pmc-lucier.svg",
         "building": "Lucier Hall",
         "building_id": "pmc-lucier",
         "center": [
@@ -1019,15 +927,11 @@
           "west": -79.1890307,
           "east": -79.1885313
         },
-        "svg_crop": {
-          "y_start": 7,
-          "y_end": 32
-        },
         "rotation": 0
       },
       {
         "page": 3,
-        "svg": "pmc_p3.svg",
+        "svg": "pmc-library.svg",
         "building": "Chatham Community Library",
         "building_id": "pmc-library",
         "center": [
@@ -1039,10 +943,6 @@
           "north": 35.7236911,
           "west": -79.1890029,
           "east": -79.1885591
-        },
-        "svg_crop": {
-          "y_start": 38,
-          "y_end": 68
         },
         "rotation": 0
       }
@@ -1081,7 +981,7 @@
     "floor_plans": [
       {
         "page": 1,
-        "svg": "chsc_p1.svg",
+        "svg": "chsc-main.svg",
         "building": "Chatham Health Sciences Center",
         "building_id": "chsc-main",
         "center": [
@@ -1094,11 +994,7 @@
           "west": -79.4255967,
           "east": -79.4253193
         },
-        "rotation": 0,
-        "svg_crop": {
-          "y_start": 10,
-          "y_end": 72
-        }
+        "rotation": 0
       }
     ]
   }

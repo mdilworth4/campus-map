@@ -584,6 +584,9 @@
     function svgUrl(campusCode, pageIdx) {
         return '/static/data/floor-plans/' + campusCode.toLowerCase() + '_p' + pageIdx + '.svg';
     }
+    function buildingSvgUrl(buildingId) {
+        return '/static/data/floor-plans/' + buildingId + '.svg';
+    }
 
     fetch('/api/campus-pins').then(function(r) { return r.json(); }).then(function(data) {
         pinData = data;
@@ -651,7 +654,11 @@
     }
 
     function loadSVG(pageIdx) {
-        var url = svgUrl(currentCampus, pageIdx);
+        // When a specific building is selected use its dedicated pre-cropped SVG;
+        // page 0 (campus overview) always uses the original page-based file.
+        var url = (currentBuildingId && pageIdx !== 0)
+            ? buildingSvgUrl(currentBuildingId)
+            : svgUrl(currentCampus, pageIdx);
         svgContainer.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</p>';
         fetch(url).then(function(r) {
             if (!r.ok) throw new Error('SVG not found'); return r.text();
@@ -661,16 +668,6 @@
             if (svg) {
                 svg.removeAttribute('width'); svg.removeAttribute('height');
                 svg.style.width = '100%'; svg.style.height = 'auto'; svg.style.display = 'block';
-                if (currentBuildingId) {
-                    var crop = _findBuildingCrop(currentCampus, currentBuildingId);
-                    if (crop) {
-                        var vb = (svg.getAttribute('viewBox') || '0 0 432 576').split(/\s+/).map(Number);
-                        var fullH = vb[3];
-                        var yStart = fullH * (crop.y_start / 100);
-                        var yEnd = fullH * (crop.y_end / 100);
-                        svg.setAttribute('viewBox', vb[0] + ' ' + yStart + ' ' + vb[2] + ' ' + (yEnd - yStart));
-                    }
-                }
                 var ns = 'http://www.w3.org/2000/svg';
                 var styleTag = document.createElementNS(ns, 'style');
                 styleTag.textContent = 'path[stroke] { stroke-width: 1.8 !important; stroke: #1a1a2e !important; }'
