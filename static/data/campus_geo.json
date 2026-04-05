@@ -355,6 +355,22 @@
         "floor_page": null,
         "search": "Moore Center",
         "rotation": 38
+      },
+      {
+        "id": "lmc-marchant-f2",
+        "label": "Marchant Hall \u2013 Floor 2",
+        "svg_crop": {
+          "y_start": 46,
+          "y_end": 97
+        }
+      },
+      {
+        "id": "lmc-powell-f2",
+        "label": "Powell Hall \u2013 Floor 2",
+        "svg_crop": {
+          "y_start": 55,
+          "y_end": 94
+        }
       }
     ],
     "floor_plans": [
