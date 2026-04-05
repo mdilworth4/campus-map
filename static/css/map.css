@@ -290,6 +290,36 @@
     z-index: 6;
 }
 
+/* Floor tabs (shown for multi-floor buildings in the viewer) */
+.fp-floor-tabs {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .75rem;
+    background: var(--card-bg, #f9f9f9);
+    border-top: 1px solid var(--border, #e5e7eb);
+    flex-wrap: wrap;
+}
+.fp-floor-tab {
+    padding: .25rem .7rem;
+    border-radius: 20px;
+    border: 1px solid var(--border, #ddd);
+    background: var(--card-bg, #f5f5f5);
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.fp-floor-tab:hover { background: var(--hover-bg, #e8e8e8); }
+.fp-floor-tab.active {
+    background: var(--accent, #1d3557);
+    color: #fff;
+    border-color: var(--accent, #1d3557);
+}
+.dark-mode .fp-floor-tabs { background: #1e2026; border-color: #444; }
+.dark-mode .fp-floor-tab { background: #2a2d32; color: #e0e0e0; border-color: #555; }
+.dark-mode .fp-floor-tab.active { background: var(--accent, #1d3557); color: #fff; }
+
 /* Viewer area */
 .fp-viewer { position: relative; overflow: auto; background: #f0f2f5; border-radius: 8px; }
 .fp-canvas-wrap {

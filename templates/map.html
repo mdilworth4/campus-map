@@ -133,6 +133,7 @@
                         <a id="fp-pdf-link" href="#" target="_blank" rel="noopener" class="fp-ctrl-btn" title="Open original PDF" style="display:none">↗</a>
                     </div>
                     <div id="fp-page-label" class="fp-page-label" style="display:none"></div>
+                    <div id="fp-floor-tabs" class="fp-floor-tabs" style="display:none"></div>
                 </div>
             </div>
         </div>
@@ -580,9 +581,32 @@
     var pdfLink      = document.getElementById('fp-pdf-link');
     var backBtn      = document.getElementById('fp-back-overview');
     var pageLabel    = document.getElementById('fp-page-label');
+    var floorTabsEl  = document.getElementById('fp-floor-tabs');
+    var currentBuildingLabel = null;
 
     function svgUrl(campusCode, pageIdx) {
         return '/static/data/floor-plans/' + campusCode.toLowerCase() + '_p' + pageIdx + '.svg';
+    }
+    function buildingSvgUrl(buildingId) {
+        return '/static/data/floor-plans/' + buildingId + '.svg';
+    }
+
+    /* Returns [{floor, id, page, svg}] for the given building ID within the campus,
+       grouped so that the base building (floor 1) and any -f2/-f3 variants are combined. */
+    function _getBuildingFloors(campusCode, buildingId) {
+        if (!geoData || !geoData[campusCode]) return null;
+        var fps = geoData[campusCode].floor_plans || [];
+        var results = [];
+        var baseId = buildingId.replace(/-f\d+$/, '');
+        for (var i = 0; i < fps.length; i++) {
+            var fp = fps[i];
+            var fpBase = fp.building_id.replace(/-f\d+$/, '');
+            if (fpBase === baseId) {
+                results.push({ id: fp.building_id, floor: fp.floor || 1, page: fp.page, svg: fp.svg });
+            }
+        }
+        results.sort(function(a, b) { return a.floor - b.floor; });
+        return results.length ? results : null;
     }
 
     fetch('/api/campus-pins').then(function(r) { return r.json(); }).then(function(data) {
@@ -613,14 +637,14 @@
         (campus.pins || []).forEach(function(pin) {
             var item = document.createElement('div');
             item.className = 'fp-building-item'; item.dataset.pinId = pin.id;
-            var hasFloor = pin.floor_page != null;
+            var hasFloor = !!_getBuildingFloors(code, pin.id);
             item.innerHTML = '<span class="fp-building-name">' + esc(pin.label) + '</span>'
                 + '<span class="fp-building-meta">'
                 + (pin.code ? '<span class="fp-building-code">' + esc(pin.code) + '</span>' : '')
                 + (hasFloor ? '<span class="fp-floor-badge" title="Floor plan available">🏗️</span>' : '') + '</span>';
             item.addEventListener('click', function() {
                 highlightPin(pin.id);
-                if (hasFloor) goToPage(pin.floor_page, pin.label, pin.id);
+                if (hasFloor) goToBuilding(pin.id, pin.label);
                 var mapInput = document.getElementById('map-people-q');
                 if (mapInput) { mapInput.value = pin.search || pin.label; document.getElementById('map-people-btn').click(); }
             });
@@ -635,8 +659,37 @@
         var isOverview = (pageIdx === 0);
         backBtn.style.display = isOverview ? 'none' : '';
         pageLabel.style.display = isOverview ? 'none' : '';
+        if (isOverview) { floorTabsEl.style.display = 'none'; floorTabsEl.innerHTML = ''; }
         if (!isOverview && label) pageLabel.textContent = '🏗️ ' + label + ' Floor Plan';
         loadSVG(pageIdx);
+    }
+
+    /* Navigate to a building by ID, showing floor tabs if it has multiple floors. */
+    function goToBuilding(buildingId, label) {
+        var floors = _getBuildingFloors(currentCampus, buildingId);
+        if (!floors || !floors.length) return;
+        currentBuildingLabel = label;
+        _renderFloorTabs(floors, floors[0].id);
+        var displayLabel = floors.length > 1 ? label + ' \u2013 Floor ' + floors[0].floor : label;
+        goToPage(floors[0].page, displayLabel, floors[0].id);
+    }
+
+    function _renderFloorTabs(floors, activeId) {
+        if (floors.length < 2) { floorTabsEl.style.display = 'none'; floorTabsEl.innerHTML = ''; return; }
+        floorTabsEl.innerHTML = '<span style="font-size:.78rem;font-weight:600;color:var(--text-light,#666);text-transform:uppercase;letter-spacing:.03em;margin-right:.3rem">Floor:</span>';
+        floors.forEach(function(f) {
+            var btn = document.createElement('button');
+            btn.className = 'fp-floor-tab' + (f.id === activeId ? ' active' : '');
+            btn.textContent = f.floor;
+            btn.title = 'Floor ' + f.floor;
+            btn.addEventListener('click', function() {
+                _renderFloorTabs(floors, f.id);
+                var displayLabel = currentBuildingLabel + ' \u2013 Floor ' + f.floor;
+                goToPage(f.page, displayLabel, f.id);
+            });
+            floorTabsEl.appendChild(btn);
+        });
+        floorTabsEl.style.display = 'flex';
     }
 
     backBtn.addEventListener('click', function() { goToPage(0, null); });
@@ -651,7 +704,11 @@
     }
 
     function loadSVG(pageIdx) {
-        var url = svgUrl(currentCampus, pageIdx);
+        // When a specific building is selected use its dedicated pre-cropped SVG;
+        // page 0 (campus overview) always uses the original page-based file.
+        var url = (currentBuildingId && pageIdx !== 0)
+            ? buildingSvgUrl(currentBuildingId)
+            : svgUrl(currentCampus, pageIdx);
         svgContainer.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</p>';
         fetch(url).then(function(r) {
             if (!r.ok) throw new Error('SVG not found'); return r.text();
@@ -661,16 +718,6 @@
             if (svg) {
                 svg.removeAttribute('width'); svg.removeAttribute('height');
                 svg.style.width = '100%'; svg.style.height = 'auto'; svg.style.display = 'block';
-                if (currentBuildingId) {
-                    var crop = _findBuildingCrop(currentCampus, currentBuildingId);
-                    if (crop) {
-                        var vb = (svg.getAttribute('viewBox') || '0 0 432 576').split(/\s+/).map(Number);
-                        var fullH = vb[3];
-                        var yStart = fullH * (crop.y_start / 100);
-                        var yEnd = fullH * (crop.y_end / 100);
-                        svg.setAttribute('viewBox', vb[0] + ' ' + yStart + ' ' + vb[2] + ' ' + (yEnd - yStart));
-                    }
-                }
                 var ns = 'http://www.w3.org/2000/svg';
                 var styleTag = document.createElementNS(ns, 'style');
                 styleTag.textContent = 'path[stroke] { stroke-width: 1.8 !important; stroke: #1a1a2e !important; }'
@@ -701,12 +748,12 @@
             var el = document.createElement('div');
             el.className = 'fp-pin'; el.dataset.pinId = pin.id;
             el.style.left = pin.x + '%'; el.style.top = pin.y + '%';
-            var hasFloor = pin.floor_page != null;
+            var hasFloor = !!_getBuildingFloors(currentCampus, pin.id);
             el.title = pin.label + (pin.code ? ' (' + pin.code + ')' : '') + (hasFloor ? ' — click for floor plan' : '');
             el.innerHTML = '<span class="fp-pin-dot"></span><span class="fp-pin-label">' + esc(pin.label) + '</span>';
             el.addEventListener('click', function(e) {
                 e.stopPropagation(); highlightPin(pin.id);
-                if (hasFloor) goToPage(pin.floor_page, pin.label, pin.id);
+                if (hasFloor) goToBuilding(pin.id, pin.label);
             });
             pinLayer.appendChild(el);
         });
